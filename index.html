@@ -2,85 +2,67 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="BelajarSeru! — petualangan belajar 3D untuk TK, SD, SMP & SMA sesuai Kurikulum Merdeka. Materi lengkap, latihan, game edukatif, simulator UTBK, gratis!">
-<meta name="theme-color" content="#FFF6E5">
-<title>BelajarSeru! 3D — Petualangan Belajar TK sampai SMA</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦉</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Petualangan Pintar — Belajar Seru TK sampai SMA!</title>
+<meta name="description" content="Platform belajar interaktif 3D untuk TK, SD, SMP, dan SMA: materi lengkap, 12 game edukatif, 6 lab sains virtual, kuis, UTBK.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23FFD93D' stroke='%23E8960C' stroke-width='6'/><circle cx='38' cy='44' r='7' fill='%23332'/><circle cx='62' cy='44' r='7' fill='%23332'/><path d='M38 62 Q50 72 62 62' stroke='%23332' stroke-width='5' fill='none' stroke-linecap='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20260830c">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/main.css">
+<link rel="stylesheet" href="./css/games.css">
 </head>
 <body>
-<div id="bg-doodles" aria-hidden="true"></div>
+<div id="app">
+  <header id="topbar" class="hidden">
+    <button id="tb-home" class="tb-btn tb-logo" title="Beranda">🌞 <span>Petualangan Pintar</span></button>
+    <div class="tb-stats">
+      <span class="stat coin" title="Koin">🪙 <b id="tb-coins">0</b></span>
+      <span class="stat xp" title="XP">⭐ <b id="tb-xp">0</b> <small id="tb-lv"></small></span>
+      <span class="stat streak" title="Runtun harian">🔥 <b id="tb-streak">0</b></span>
+    </div>
+    <div class="tb-actions">
+      <button id="tb-avatar" class="tb-btn" title="Profil">🦁</button>
+      <button id="tb-dash" class="tb-btn" title="Dashboard Orang Tua">📊</button>
+      <button id="tb-sound" class="tb-btn" title="Suara">🔊</button>
+    </div>
+  </header>
+  <main id="view"></main>
+  <div id="toast-wrap"></div>
+</div>
 
-<!-- ===== TOP BAR ===== -->
-<header id="topbar" class="topbar">
-  <a class="brand" href="#/home" aria-label="Beranda BelajarSeru">
-    <span class="brand-owl" aria-hidden="true">🦉</span>
-    <span class="brand-txt">Belajar<b>Seru!</b></span>
-  </a>
-  <nav class="topstats" aria-label="Statistik">
-    <span class="pill pill-fire" id="stat-streak" title="Streak harian">🔥 <b>0</b></span>
-    <span class="pill pill-coin" id="stat-coins" title="Koin">🪙 <b>0</b></span>
-    <span class="pill pill-xp" id="stat-xp" title="Poin XP">⭐ <b>0</b></span>
-    <button class="iconbtn" id="btn-sound" title="Suara" aria-label="Suara">🔊</button>
-  </nav>
-</header>
-
-<!-- ===== APP VIEW ===== -->
-<main id="app" class="app" tabindex="-1"></main>
-
-<!-- ===== NAV BAWAH ===== -->
-<nav id="bottomnav" class="bottomnav" aria-label="Navigasi utama">
-  <a href="#/home" data-nav="home"><span class="nav-ico">🏠</span><span>Beranda</span></a>
-  <a href="#/petualangan" data-nav="petualangan"><span class="nav-ico">🗺️</span><span>Petualangan</span></a>
-  <a href="#/belajar" data-nav="belajar"><span class="nav-ico">📚</span><span>Materi</span></a>
-  <a href="#/profil" data-nav="profil"><span class="nav-ico">🦸</span><span>Profil</span></a>
-  <a href="#/ortu" data-nav="ortu"><span class="nav-ico">👨‍👩‍👧</span><span>Ortu</span></a>
-</nav>
-
-<div id="confetti-layer" aria-hidden="true"></div>
-<div id="toast-layer" aria-live="polite"></div>
-
-<script src="js/vendor/three.min.js?v=150.1"></script>
-<script src="js/data/tk.js?v=20260830c"></script>
-<script src="js/data/sd13-t1.js?v=20260830c"></script>
-<script src="js/data/sd13-t2.js?v=20260830c"></script>
-<script src="js/data/sd13-q1.js?v=20260830c"></script>
-<script src="js/data/sd13-q2.js?v=20260830c"></script>
-<script src="js/data/sd13-q3.js?v=20260830c"></script>
-<script src="js/data/sd46-t1.js?v=20260830c"></script>
-<script src="js/data/sd46-t2.js?v=20260830c"></script>
-<script src="js/data/sd46-q1.js?v=20260830c"></script>
-<script src="js/data/sd46-q2.js?v=20260830c"></script>
-<script src="js/data/sd46-q3.js?v=20260830c"></script>
-<script src="js/data/smp-t1.js?v=20260830c"></script>
-<script src="js/data/smp-t2.js?v=20260830c"></script>
-<script src="js/data/smp-q1.js?v=20260830c"></script>
-<script src="js/data/smp-q2.js?v=20260830c"></script>
-<script src="js/data/smp-q3.js?v=20260830c"></script>
-<script src="js/data/sma-t1.js?v=20260830c"></script>
-<script src="js/data/sma-t2.js?v=20260830c"></script>
-<script src="js/data/sma-t3.js?v=20260830c"></script>
-<script src="js/data/sma-q1.js?v=20260830c"></script>
-<script src="js/data/sma-q2.js?v=20260830c"></script>
-<script src="js/data/sma-q3.js?v=20260830c"></script>
-<script src="js/data/sma-q4.js?v=20260830c"></script>
-<script src="js/scene.js?v=20260830c"></script>
-<script src="js/quiz.js?v=20260830c"></script>
-<script src="js/views.js?v=20260830c"></script>
-<script src="js/games-a.js?v=20260830c"></script>
-<script src="js/games-b.js?v=20260830c"></script>
-<script src="js/gkit.js?v=20260830c"></script>
-<script src="js/games-c1.js?v=20260830c"></script>
-<script src="js/games-c2.js?v=20260830c"></script>
-<script src="js/games-c3.js?v=20260830c"></script>
-<script src="js/games-d1.js?v=20260830c"></script>
-<script src="js/games-d2.js?v=20260830c"></script>
-<script src="js/games-d3.js?v=20260830c"></script>
-<script src="js/games-x.js?v=20260830c"></script>
-<script src="js/app.js?v=20260830c"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r149/three.min.js';document.head.appendChild(s);"></script>
+<script src="./js/core/utils.js"></script>
+<script src="./js/core/audio.js"></script>
+<script src="./js/core/store.js"></script>
+<script src="./js/data/tk.js"></script>
+<script src="./js/data/sd.js"></script>
+<script src="./js/data/smp.js"></script>
+<script src="./js/data/sma.js"></script>
+<script src="./js/data/banks.js"></script>
+<script src="./js/world/world3d.js"></script>
+<script src="./js/ui/app.js"></script>
+<script src="./js/ui/world.js"></script>
+<script src="./js/ui/dashboard.js"></script>
+<script src="./js/games/registry.js"></script>
+<script src="./js/games/memory.js"></script>
+<script src="./js/games/balloon.js"></script>
+<script src="./js/games/tracing.js"></script>
+<script src="./js/games/catch.js"></script>
+<script src="./js/games/words.js"></script>
+<script src="./js/games/whack.js"></script>
+<script src="./js/games/board.js"></script>
+<script src="./js/games/blocks.js"></script>
+<script src="./js/games/race.js"></script>
+<script src="./js/games/sort.js"></script>
+<script src="./js/games/balance.js"></script>
+<script src="./js/games/utbk.js"></script>
+<script src="./js/labs/labshell.js"></script>
+<script src="./js/labs/circuit.js"></script>
+<script src="./js/labs/microscope.js"></script>
+<script src="./js/labs/titration.js"></script>
+<script src="./js/labs/lab3d.js"></script>
+<script src="./js/labs/genetics.js"></script>
+<script>window.addEventListener("DOMContentLoaded", () => App.boot());</script>
 </body>
 </html>
